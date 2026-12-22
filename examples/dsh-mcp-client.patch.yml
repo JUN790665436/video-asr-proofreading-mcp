@@ -1,0 +1,14 @@
+# 示例：在 DSH 中把本仓库作为一个 stdio MCP server 接入（先替换路径）
+- insert:
+    - id: mcp-video-asr
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: video_asr
+        transport: stdio
+        command: '/absolute/path/to/.venv/bin/python'   # Windows 用 ...\Scripts\python.exe
+        args: ['/absolute/path/to/video-asr-proofreading-mcp/server.py']
+        cwd: '/absolute/path/to/video-asr-proofreading-mcp'
+        toolCallTimeoutMs: 2400000
+        startupTimeoutMs: 30000
+        failOnStartupError: true
+        toolLoading: eager
